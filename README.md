@@ -12,7 +12,8 @@ A browser for deep work that lets you block distractions for good.
 
 [Install](#install) · [What it does](#what-it-does) · [Build](#build) · [Licence](#licence)
 
-<img src=".github/readme/newtab.jpg" alt="Mast's new tab page" width="100%">
+<img src=".github/readme/newtab-top.jpg" alt="Mast's tab row: the tabs, the address bar and the window buttons share one row over the painting" width="100%">
+<img src=".github/readme/newtab-bottom.jpg" alt="Mast's new tab page: saved sites on the left and a running block, &quot;Blocked until 10:15 AM&quot;" width="100%">
 
 </div>
 
