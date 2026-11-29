@@ -14,7 +14,7 @@ A browser for deep work that lets you block distractions for good.
 
 <img src=".github/readme/newtab.jpg" alt="Mast's new tab page over a painting: tabs and the address bar in one row, saved sites on the left, and a running block, &quot;Blocked until 10:21 AM&quot;" width="100%">
 
-<sub>Scaled down to fit. <a href="https://raw.githubusercontent.com/mast-browser/mast/main/.github/readme/newtab.jpg">See it at full size</a> (2560 × 1600, a 1280 × 800 window at 2×).</sub>
+<sub>Scaled down to fit. <a href="https://raw.githubusercontent.com/mast-browser/mast/main/.github/readme/newtab-1080p.jpg">See it at true size</a> (a 1920 × 1080 screen).</sub>
 
 </div>
 
