@@ -10,11 +10,35 @@ A browser for deep work that lets you block distractions for good.
 [![Chromium 158](https://img.shields.io/badge/Chromium-158-2b2b2b)](browser/chromium_version.txt)
 [![Linux](https://img.shields.io/badge/platform-Linux-2b2b2b)](#install)
 
-[Install](#install) · [What it does](#what-it-does) · [Build](#build) · [Licence](#licence)
+[What it does](#what-it-does) · [Install](#install) · [Build](#build) · [Licence](#licence)
 
 <img src=".github/readme/newtab.jpg" alt="Mast's new tab page over a painting: tabs and the address bar in one row, saved sites on the left, and a running block, &quot;Blocked until 10:21 AM&quot;" width="100%">
 
+<sub>Scaled down to fit. <a href="https://raw.githubusercontent.com/mast-browser/mast/main/.github/readme/newtab.jpg">See it at full size</a> (2560 × 1600, a 1280 × 800 window at 2×).</sub>
+
 </div>
+
+## What it does
+
+<img src=".github/readme/block.webp" width="100%" alt="Mast's block panel over The Ninth Wave: lengths from 1 hour to Forever, the Block button, and a running block, &quot;Blocked until 10:21 AM, 3:59:41 left&quot;">
+
+**Block**: pick a length of time and every distraction category closes until it's over.
+
+<img src=".github/readme/youtube.webp" width="100%" alt="Mast's YouTube choices over Among the Sierra Nevada: Allow all, Block Shorts (picked), Allow music only, Block all; &quot;Shorts blocked until 6:00 PM&quot;">
+
+**YouTube your way**: allow it, block Shorts, allow music only, or block it all.
+
+<img src=".github/readme/categories.webp" width="100%" alt="Mast's categories over Ulysses Deriding Polyphemus: social media, video, news and the rest, ticked or not, two lists of your own, and a new one being named">
+
+**Your own categories**: add sites to Mast's lists, or make lists of your own.
+
+<img src=".github/readme/tab-bar.webp" width="100%" alt="Three Mast windows over Ulysses Deriding Polyphemus, each with its tab row in the colour of the website it shows: deep teal, indigo, and cream with dark text">
+
+**A tab bar that matches the site**: the row of tabs can take each website's own colour, so the browser and the page read as one. Or keep your picture behind it.
+
+<img src=".github/readme/privacy.webp" width="100%" alt="Google services Mast turns off, each struck through with its reason, over The Ninth Wave">
+
+**No Google by default**: Mast turns off Chromium's Google services itself, each one listed with its reason in [`privacy.json`](browser/privacy.json), and checks every release for new ones. Chrome extensions still work.
 
 ## Install
 
@@ -41,28 +65,6 @@ environment.systemPackages = [ inputs.mast.packages.x86_64-linux.default ];
 
 Update it with the rest of your system: `nix flake update mast`, then `nixos-rebuild switch`.
 To try it first: `nix run github:mast-browser/mast`.
-
-## What it does
-
-<img src=".github/readme/block.webp" width="100%" alt="Mast's block panel over The Ninth Wave: lengths from 1 hour to Forever, the Block button, and a running block, &quot;Blocked until 10:21 AM, 3:59:41 left&quot;">
-
-**Block**: pick a length of time and every distraction category closes until it's over.
-
-<img src=".github/readme/youtube.webp" width="100%" alt="Mast's YouTube choices over Among the Sierra Nevada: Allow all, Block Shorts (picked), Allow music only, Block all; &quot;Shorts blocked until 6:00 PM&quot;">
-
-**YouTube your way**: allow it, block Shorts, allow music only, or block it all.
-
-<img src=".github/readme/categories.webp" width="100%" alt="Mast's categories over Ulysses Deriding Polyphemus: social media, video, news and the rest, ticked or not, two lists of your own, and a new one being named">
-
-**Your own categories**: add sites to Mast's lists, or make lists of your own.
-
-<img src=".github/readme/tab-bar.webp" width="100%" alt="Three Mast windows over Ulysses Deriding Polyphemus, each with its tab row in the colour of the website it shows: deep teal, indigo, and cream with dark text">
-
-**A tab bar that matches the site**: the row of tabs can take each website's own colour, so the browser and the page read as one. Or keep your picture behind it.
-
-<img src=".github/readme/privacy.webp" width="100%" alt="Google services Mast turns off, each struck through with its reason, over The Ninth Wave">
-
-**No Google by default**: Mast turns off Chromium's Google services itself, each one listed with its reason in [`privacy.json`](browser/privacy.json), and checks every release for new ones. Chrome extensions still work.
 
 ## Build
 
