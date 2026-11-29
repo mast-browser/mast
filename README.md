@@ -7,7 +7,7 @@
 A browser for deep work that lets you block distractions for good.
 
 [![License: GPL-3.0](https://img.shields.io/badge/license-GPL--3.0-2b2b2b)](LICENSE)
-[![Chromium 157](https://img.shields.io/badge/Chromium-157-2b2b2b)](browser/chromium_version.txt)
+[![Chromium 158](https://img.shields.io/badge/Chromium-158-2b2b2b)](browser/chromium_version.txt)
 [![Linux](https://img.shields.io/badge/platform-Linux-2b2b2b)](#install)
 
 [Install](#install) · [What it does](#what-it-does) · [Build](#build) · [Licence](#licence)

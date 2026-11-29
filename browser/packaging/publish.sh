@@ -57,11 +57,14 @@ log "published: https://github.com/$REPO/releases/tag/$TAG"
 
 # CHANGELOG.md: this release's list goes under its version, and "Unreleased" starts empty.
 # nix/release.json: the Nix package (nix/package.nix) installs this release from now on.
+# README.md: the Chromium badge shows this release's major version.
 notes_py file "$CHANGES" "$FULL (Chromium $CHROMIUM)"
 uv run --no-project --quiet python "$ROOT/packaging/nix_release.py" "$OUT/mast-linux-x86_64.tar.xz" "$FULL" "$REPO" \
 	"$ROOT/../nix/release.json"
-git -C "$ROOT/.." commit -q -m "release: $FULL (CHANGELOG, Nix package)" -- CHANGELOG.md nix/release.json &&
-	log "CHANGELOG.md and nix/release.json: $FULL, committed (push it with the rest)"
+major=${CHROMIUM%%.*}
+sed -i -E "s|\\[Chromium [0-9]+\\]\\(https://img.shields.io/badge/Chromium-[0-9]+-|[Chromium $major](https://img.shields.io/badge/Chromium-$major-|" "$ROOT/../README.md"
+git -C "$ROOT/.." commit -q -m "release: $FULL (CHANGELOG, Nix package, README)" -- CHANGELOG.md nix/release.json README.md &&
+	log "CHANGELOG.md, nix/release.json and README.md: $FULL, committed (push it with the rest)"
 
 # GitHub Pages: the gh-pages branch holds the dnf/zypper source and a copy of the key and
 # installer. Rewritten each release (only the newest metadata is ever needed).

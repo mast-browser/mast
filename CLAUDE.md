@@ -1,6 +1,6 @@
 # Working on Mast
 
-Mast is a deep-work browser built on ungoogled-chromium. Linux only for now.
+Mast is a deep-work browser built on Chromium, with its own privacy layer (`browser/privacy.json`). Linux only for now.
 
 ## Where things are
 
