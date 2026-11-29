@@ -3,6 +3,32 @@
 Plan and findings for the Windows build (written 2026-11-29, Chromium 158). Nothing here is
 built yet.
 
+**Status: paused until the Linux build has about 100 users.** The toolchain is packaged and
+stored, the research below is done, and nothing is running or being billed except the saved
+VM image (about $2–3 a month). To pick it up, start at "Resuming".
+
+## Where everything is
+
+| What | Where |
+|---|---|
+| Toolchain zip `b7a49ced21.zip` (2.2 GB, 2,321,542,580 bytes) | R2 bucket `mast-toolchain`, key `win-toolchain/b7a49ced21.zip` (Cloudflare account) |
+| Access to that bucket | Worker `mast-toolchain` ([`tools/toolchain-drop/`](../tools/toolchain-drop/)); its token is on the maintainer's laptop at `~/.config/mast/toolchain-token` |
+| Windows VM with VS 2026 + SDK 10.0.28000 installed | AWS us-east-1, image `mast-windows-vs2026-sdk28000` (no instance running) |
+| Logging in to a VM started from it | key pair `mast-windows` (`~/.ssh/mast-windows.pem` decrypts the Administrator password), security group `mast-windows` (closed; open RDP to your own IP per session), IAM role `mast-windows` (Systems Manager, so commands run without RDP) |
+
+## Resuming
+
+1. Builder: download the zip from the Worker (`curl -H "Authorization: Bearer $(cat token)"
+   https://<worker>/win-toolchain/b7a49ced21.zip`), point depot_tools at it (below), and add
+   the `--win` target to `./mast build` (`target_os`, `out/win`, `mini_installer`).
+2. `./mast check-patches` against Chromium's Windows files; fix the items under "What needs
+   changing".
+3. Build, then start a VM from the image to look at it (m7i.xlarge, about $0.38/h), and
+   delete the VM afterwards.
+4. If Chromium has moved to a new `TOOLCHAIN_HASH`/`SDK_VERSION` by then, repackage on a VM
+   from the image (install the new SDK, rerun `package_from_installed.py`) and upload the new
+   zip through the Worker (`?create` / `?uploadId&part` / `?complete`).
+
 ## How it's built
 
 Cross-compiled on the Linux builder, the way Chromium documents (`docs/win_cross.md`) and
@@ -34,8 +60,8 @@ A new Chromium that changes `TOOLCHAIN_HASH` or `SDK_VERSION` means packaging ag
 
 **Packaged 2026-11-29:** `b7a49ced21.zip` (2.2 GB; VS 2026 Community 18.12.1, SDK
 10.0.28000.2270 with debuggers, x64/x86/ARM64), packaged on an AWS Windows Server 2025 VM and
-kept in a private S3 bucket. The VM is saved as an image (VS and the SDK installed), so it
-can be started again to repackage or to look at a Windows build, then deleted.
+kept in R2 (see "Where everything is"). The zip may not be redistributed, so the bucket is
+private.
 
 ## The one-row tab bar
 
