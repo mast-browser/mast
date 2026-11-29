@@ -12,7 +12,7 @@
 //             appears in the logo.
 //   Icon      White sails on a flat black tile (corner radius 11%). No gradient, no outline.
 //   Glyph     The bare sails in the current text colour: toolbar, chips, Mast's own pages.
-//   Outline   The same sails as an inside stroke (design/brand only; tabs use the glyph).
+//   Outline   The same sails as an inside stroke (brand/ only; tabs use the glyph).
 //   Wordmark  "Mast", drawn from Host Grotesk SemiBold (OFL) and kept as outlines; the t is
 //             raised to cap height and cut at the angle of the mainsail's head.
 //   Lockup    Sails + wordmark on one baseline. Cap height = the jib's height, so the mainsail
@@ -27,7 +27,7 @@ import { inflateSync } from 'node:zlib';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
 const OVERRIDES = join(ROOT, 'browser/src/overrides');
-const BRAND = join(ROOT, 'design/brand');
+const BRAND = join(ROOT, 'brand');
 const TMP = mkdtempSync(join(tmpdir(), 'mast-brand-'));
 
 // ---------------------------------------------------------------------------------------
@@ -216,14 +216,28 @@ function xpm(path, name, source) {
 	);
 }
 
-// The source drawings, for anyone who needs the logo outside the browser.
-write(join(BRAND, 'mark.svg'), markSvg(240, INK));
-write(join(BRAND, 'mark-white.svg'), markSvg(240, PAPER));
-write(join(BRAND, 'mark-outline.svg'), outlineSvg(240, INK));
-write(join(BRAND, 'icon.svg'), iconSvg(256));
-write(join(BRAND, 'icon-light.svg'), iconSvg(256, PAPER, INK));
-write(join(BRAND, 'lockup.svg'), lockupSvg(LOCKUP.w, LOCKUP.h, INK, 0));
-write(join(BRAND, 'lockup-white.svg'), lockupSvg(LOCKUP.w, LOCKUP.h, PAPER, 0));
+// brand/: the logo for anyone who needs it outside the browser (brand/README.md says which
+// file is for what). SVG is the source; the PNGs are the same drawings at fixed sizes.
+const SIZES = [16, 32, 48, 64, 128, 256, 512, 1024];
+write(join(BRAND, 'icon/icon.svg'), iconSvg(256));
+write(join(BRAND, 'icon/icon-light.svg'), iconSvg(256, PAPER, INK));
+for (const s of SIZES) {
+	png(join(BRAND, `icon/png/icon-${s}.png`), iconSvg(s));
+	png(join(BRAND, `icon/png/icon-light-${s}.png`), iconSvg(s, PAPER, INK));
+}
+write(join(BRAND, 'mark/mark.svg'), markSvg(240, INK));
+write(join(BRAND, 'mark/mark-white.svg'), markSvg(240, PAPER));
+write(join(BRAND, 'mark/mark-outline.svg'), outlineSvg(240, INK));
+for (const s of [256, 512, 1024]) {
+	png(join(BRAND, `mark/png/mark-${s}.png`), markSvg(s, INK));
+	png(join(BRAND, `mark/png/mark-white-${s}.png`), markSvg(s, PAPER));
+}
+write(join(BRAND, 'lockup/lockup.svg'), lockupSvg(LOCKUP.w, LOCKUP.h, INK, 0));
+write(join(BRAND, 'lockup/lockup-white.svg'), lockupSvg(LOCKUP.w, LOCKUP.h, PAPER, 0));
+for (const k of [1, 2, 4]) {
+	png(join(BRAND, `lockup/png/lockup-${LOCKUP.h * k}.png`), lockupSvg(LOCKUP.w * k, LOCKUP.h * k, INK, 0));
+	png(join(BRAND, `lockup/png/lockup-white-${LOCKUP.h * k}.png`), lockupSvg(LOCKUP.w * k, LOCKUP.h * k, PAPER, 0));
+}
 
 // The GitHub organisation's avatar: white sails on a full-bleed black square (GitHub rounds
 // the corners itself; corners drawn here would show specks on its light theme). The sails
@@ -236,8 +250,22 @@ write(join(BRAND, 'lockup-white.svg'), lockupSvg(LOCKUP.w, LOCKUP.h, PAPER, 0));
 	const avatar = svg(512, 512, '0 0 240 240',
 		`<rect width="240" height="240" fill="${INK}"/>` +
 			`<path d="${MARK}" fill="${PAPER}" transform="translate(${n(tx)} ${n(ty)}) scale(${n(k)})"/>`);
-	write(join(BRAND, 'github-avatar.svg'), avatar);
-	png(join(BRAND, 'github-avatar.png'), avatar);
+	write(join(BRAND, 'social/avatar.svg'), avatar);
+	png(join(BRAND, 'social/avatar.png'), avatar);
+}
+
+// The repo's social preview (GitHub: Settings > Social preview, 1280 x 640): the white
+// lockup, half the image wide, centred on black.
+{
+	const [w, h] = [1280, 640];
+	const k = (w * 0.5) / LOCKUP.w;
+	const tx = w / 2 - (LOCKUP.x + LOCKUP.w / 2) * k;
+	const ty = h / 2 - (LOCKUP.y + LOCKUP.h / 2) * k;
+	const preview = svg(w, h, `0 0 ${w} ${h}`,
+		`<rect width="${w}" height="${h}" fill="${INK}"/>` +
+			`<g transform="translate(${n(tx)} ${n(ty)}) scale(${n(k)})" fill="${PAPER}"><path d="${MARK}"/><path d="${WORD}"/></g>`);
+	write(join(BRAND, 'social/preview.svg'), preview);
+	png(join(BRAND, 'social/preview.png'), preview);
 }
 
 // The app icon, at every size Chromium and the installer ask for.
@@ -297,9 +325,6 @@ write(
 	join(OVERRIDES, 'ui/webui/resources/images/chrome_logo_dark.svg'),
 	svg(24, 24, '0 0 24 24', `<path d="${sailPath(JIB, 0.1) + sailPath(MAIN, 0.1)}" fill="#fff"/>`)
 );
-
-// The demo's tab icon.
-write(join(ROOT, 'demo/src/lib/assets/favicon.svg'), iconSvg(32));
 
 rmSync(TMP, { recursive: true, force: true });
 console.log(`mark   ${MARK}`);

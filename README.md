@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="design/brand/icon.svg" width="88" alt="Mast">
+<img src="brand/icon/icon.svg" width="88" alt="Mast">
 
 # Mast
 
@@ -12,7 +12,7 @@ A browser for deep work that lets you block distractions for good.
 
 [Install](#install) · [What it does](#what-it-does) · [Build](#build) · [Licence](#licence)
 
-<img src="design/readme/newtab.jpg" alt="Mast's new tab page" width="100%">
+<img src=".github/readme/newtab.jpg" alt="Mast's new tab page" width="100%">
 
 </div>
 
@@ -52,7 +52,6 @@ To try it first: `nix run github:mast-browser/mast`.
 ## Build
 
 The browser is built on a rented server from `browser/` (see [`browser/docs/RELEASING.md`](browser/docs/RELEASING.md)).
-`demo/` is the design prototype.
 
 ## Licence
 

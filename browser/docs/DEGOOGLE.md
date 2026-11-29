@@ -1,7 +1,7 @@
 # Removing Google from Mast (the ungoogled-chromium way)
 
 Research as of 2026-11-03, against ungoogled-chromium tag `156.0.8078.79-1` (the same M156 as
-[CHROMIUM.md](../../demo/docs/CHROMIUM.md)) and Helium `main`. Both repos were shallow-cloned and read; nothing
+[CHROMIUM.md](CHROMIUM.md)) and Helium `main`. Both repos were shallow-cloned and read; nothing
 was built.
 
 - https://github.com/ungoogled-software/ungoogled-chromium (BSD-3-Clause)

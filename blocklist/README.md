@@ -1,7 +1,7 @@
 # Mast blocklist
 
 The curated list of distractions Mast ships with. It is one file, [`blocklist.json`](blocklist.json),
-read by both the demo (`demo/src/lib/mast/blocklist.ts`) and the Chromium build.
+read by the Chromium build.
 
 ```sh
 node blocklist/check.mjs            # shape, duplicates, exceptions, and that every domain resolves

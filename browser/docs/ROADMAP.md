@@ -2,7 +2,7 @@
 
 Written 2026-11-06 against Chromium **156.0.8078.79** (the tree we build). Every claim below was
 read from that tag's source (fetched file by file from chromium.googlesource.com, nothing
-cloned) unless marked *(inferred)*. Designs referenced live in `../../design/mast-browser.pen`.
+cloned) unless marked *(inferred)*. The designs it references are kept by the maintainer, outside the repo.
 
 ## 0. First principles
 

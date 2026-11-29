@@ -3,8 +3,7 @@
 Linux only for now. Chromium is built on an AWS machine that **only runs while building**:
 each build starts it, builds incrementally on its kept disk, downloads the browser, and
 stops it. A timer on the machine also shuts it down after 20 idle minutes, in case your
-laptop disconnects mid-build. UI prototype and design docs live in `../browser` (see its
-`docs/CHROMIUM.md`).
+laptop disconnects mid-build. How Mast wires into Chromium: `docs/CHROMIUM.md`.
 
 ## One-time setup
 

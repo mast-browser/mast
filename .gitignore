@@ -1,3 +1,4 @@
-
-# Private reference images for design mocks (third-party art, not ours to publish).
-design/assets/
+# Design work in progress (canvas and pen.dev files, social posts, the old SvelteKit mock):
+# kept on the maintainer's machine, not published. The logo is in brand/.
+design/
+demo/
