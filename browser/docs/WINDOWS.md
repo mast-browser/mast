@@ -4,8 +4,8 @@ Plan and findings for the Windows build (written 2026-11-29, Chromium 158). Noth
 built yet.
 
 **Status: paused until the Linux build has about 100 users.** The toolchain is packaged and
-stored, the research below is done, and nothing is running or being billed except the saved
-VM image (about $2–3 a month). To pick it up, start at "Resuming".
+stored, the research below is done, and nothing is running or billed (R2's free tier holds
+the zip). To pick it up, start at "Resuming".
 
 ## Where everything is
 
@@ -13,8 +13,7 @@ VM image (about $2–3 a month). To pick it up, start at "Resuming".
 |---|---|
 | Toolchain zip `b7a49ced21.zip` (2.2 GB, 2,321,542,580 bytes) | R2 bucket `mast-toolchain`, key `win-toolchain/b7a49ced21.zip` (Cloudflare account) |
 | Access to that bucket | Worker `mast-toolchain` ([`tools/toolchain-drop/`](../tools/toolchain-drop/)); its token is on the maintainer's laptop at `~/.config/mast/toolchain-token` |
-| Windows VM with VS 2026 + SDK 10.0.28000 installed | AWS us-east-1, image `mast-windows-vs2026-sdk28000` (no instance running) |
-| Logging in to a VM started from it | key pair `mast-windows` (`~/.ssh/mast-windows.pem` decrypts the Administrator password), security group `mast-windows` (closed; open RDP to your own IP per session), IAM role `mast-windows` (Systems Manager, so commands run without RDP) |
+| Windows VM | None kept (the image was deleted 2026-11-29 to stop its cost). AWS us-east-1 still has the free pieces for a new one: key pair `mast-windows` (`~/.ssh/mast-windows.pem` decrypts the Administrator password), security group `mast-windows` (closed; open RDP to your own IP per session), IAM role `mast-windows` (Systems Manager, so commands run without RDP) |
 
 ## Resuming
 
@@ -23,11 +22,11 @@ VM image (about $2–3 a month). To pick it up, start at "Resuming".
    the `--win` target to `./mast build` (`target_os`, `out/win`, `mini_installer`).
 2. `./mast check-patches` against Chromium's Windows files; fix the items under "What needs
    changing".
-3. Build, then start a VM from the image to look at it (m7i.xlarge, about $0.38/h), and
-   delete the VM afterwards.
-4. If Chromium has moved to a new `TOOLCHAIN_HASH`/`SDK_VERSION` by then, repackage on a VM
-   from the image (install the new SDK, rerun `package_from_installed.py`) and upload the new
-   zip through the Worker (`?create` / `?uploadId&part` / `?complete`).
+3. Build, then start a Windows Server 2025 VM (m7i.xlarge, about $0.38/h) to look at it, and
+   delete it afterwards.
+4. If Chromium has moved to a new `TOOLCHAIN_HASH`/`SDK_VERSION` by then, repackage: a fresh
+   VM, the steps under "The toolchain" (about an hour), then upload the new zip through the
+   Worker (`?create` / `?uploadId&part` / `?complete`).
 
 ## How it's built
 
