@@ -10,7 +10,10 @@
 //             arc that leaves the foot vertically. Sharp corners, one flat colour.
 //   Colour    Black and white only. Ember (#ff8f63) is the UI's signal colour and never
 //             appears in the logo.
-//   Icon      White sails on a flat black tile (corner radius 11%). No gradient, no outline.
+//   Icon      White sails on a flat black tile (corner radius 11%). Used at every size the
+//             browser needs, down to 16 px.
+//   App icon  The icon with depth, for showing it large (64 px and up): a superellipse tile
+//             with a metal rim. The sails stay flat white; the depth is the tile's alone.
 //   Glyph     The bare sails in the current text colour: toolbar, chips, Mast's own pages.
 //   Outline   The same sails as an inside stroke (brand/ only; tabs use the glyph).
 //   Wordmark  "Mast", drawn from Host Grotesk SemiBold (OFL) and kept as outlines; the t is
@@ -130,6 +133,49 @@ function iconSvg(size, bg = INK, fg = PAPER) {
 	);
 }
 
+// The app icon. The tile is a superellipse (|x|^n + |y|^n = 1, n = 5), Apple's continuous
+// corner, drawn as a smooth curve through 64 points. The rim is the gap between two of them,
+// lit at the top-left and bottom-right; the sails span 60% of the width, centred on their
+// bounding box, flat white. Everything is on a 256 grid and scaled, so the light is the same
+// at any size.
+function squircle(c, r, n = 5, steps = 64) {
+	const p = [];
+	for (let i = 0; i < steps; i++) {
+		const t = (i / steps) * 2 * Math.PI;
+		const [ct, st] = [Math.cos(t), Math.sin(t)];
+		p.push([c + r * Math.sign(ct) * Math.abs(ct) ** (2 / n), c + r * Math.sign(st) * Math.abs(st) ** (2 / n)]);
+	}
+	const at = (i) => p[(i + steps) % steps];
+	let d = `M${n2(p[0])}`;
+	for (let i = 0; i < steps; i++) {
+		// Catmull-Rom through the points, as cubics.
+		const [a, b, c2, e] = [at(i - 1), at(i), at(i + 1), at(i + 2)];
+		const c1 = [b[0] + (c2[0] - a[0]) / 6, b[1] + (c2[1] - a[1]) / 6];
+		const cc = [c2[0] - (e[0] - b[0]) / 6, c2[1] - (e[1] - b[1]) / 6];
+		d += `C${n2(c1)} ${n2(cc)} ${n2(c2)}`;
+	}
+	return d + 'Z';
+}
+const n2 = ([x, y]) => `${+x.toFixed(2)} ${+y.toFixed(2)}`;
+
+function appIconSvg(size) {
+	const box = { x0: JIB.x - JIB.w, x1: MAIN.x + MAIN.w, y0: BASE - MAIN.h, y1: BASE };
+	const k = (256 * 0.6) / (box.x1 - box.x0);
+	const tx = 128 - (k * (box.x0 + box.x1)) / 2;
+	const ty = 128 - (k * (box.y0 + box.y1)) / 2;
+	return svg(
+		size,
+		size,
+		'0 0 256 256',
+		'<defs>' +
+			'<linearGradient id="rim" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9a9a9a"/><stop offset=".35" stop-color="#262626"/><stop offset=".65" stop-color="#1a1a1a"/><stop offset="1" stop-color="#7a7a7a"/></linearGradient>' +
+			'</defs>' +
+			`<path d="${squircle(128, 128)}" fill="url(#rim)"/>` +
+			`<path d="${squircle(128, 125)}" fill="${INK}"/>` +
+			`<path d="${MARK}" transform="translate(${n(tx)} ${n(ty)}) scale(${n(k)})" fill="${PAPER}"/>`
+	);
+}
+
 // Sails + word, fitted into a w x h image: left-aligned, centred vertically.
 function lockupSvg(w, h, fill, pad = 1) {
 	const k = Math.min((h - 2 * pad) / LOCKUP.h, w / LOCKUP.w);
@@ -225,6 +271,8 @@ for (const s of SIZES) {
 	png(join(BRAND, `icon/png/icon-${s}.png`), iconSvg(s));
 	png(join(BRAND, `icon/png/icon-light-${s}.png`), iconSvg(s, PAPER, INK));
 }
+write(join(BRAND, 'app-icon/app-icon.svg'), appIconSvg(256));
+for (const s of [64, 128, 256, 512, 1024]) png(join(BRAND, `app-icon/png/app-icon-${s}.png`), appIconSvg(s));
 write(join(BRAND, 'mark/mark.svg'), markSvg(240, INK));
 write(join(BRAND, 'mark/mark-white.svg'), markSvg(240, PAPER));
 write(join(BRAND, 'mark/mark-outline.svg'), outlineSvg(240, INK));

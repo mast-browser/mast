@@ -10,7 +10,8 @@ draws the browser's own icons. To change the logo, change the script and run it 
 
 | Folder | What | Use it for |
 |---|---|---|
-| `icon/` | White sails on a black tile (`icon.svg`), or black on white (`icon-light.svg`). PNGs from 16 to 1024 px in `png/`. | App icons, favicons, store listings |
+| `app-icon/` | The icon with depth: a rounder tile with a metal rim, the sails still flat white. PNGs from 64 to 1024 px in `png/`. | Showing the icon large: the README, store listings, slides |
+| `icon/` | White sails on a flat black tile (`icon.svg`), or black on white (`icon-light.svg`). PNGs from 16 to 1024 px in `png/`. | App icons, favicons, anything under 64 px |
 | `mark/` | The sails alone: black, white, and an outline. PNGs at 256, 512 and 1024 px in `png/`. | Anywhere the name is already written nearby |
 | `lockup/` | Sails and the word "Mast", black or white. PNGs 200, 400 and 800 px tall in `png/`. | Headers, slides, articles |
 | `social/` | `avatar` (512 px square, for profile pictures) and `preview` (1280 × 640, the repo's social preview on GitHub). | Profiles and link previews |
@@ -19,8 +20,9 @@ SVG is the source; use it wherever it's accepted.
 
 ## The rules
 
-- **Black and white only.** The logo is one flat colour: white on dark, black on light. No
-  gradients, shadows or outlines (the outline mark is for line-art settings only).
+- **Black and white only.** The mark is one flat colour: white on dark, black on light. Only
+  the app icon's tile and rim are shaded, in greys.
+- **The app icon only from 64 px up.** Smaller, its rim turns to mud; use the flat icon.
 - **Ember (#ff8f63) is never in the logo.** In Mast, Ember means "blocked".
 - **Don't redraw it.** Don't stretch, rotate, recolour or re-set the word in another font.
   The "t" is drawn for the logo, so typing "Mast" in a font isn't the wordmark.
