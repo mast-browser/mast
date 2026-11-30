@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="brand/app-icon/app-icon.svg" width="96" alt="Mast">
+<img src="brand/app-icon/app-icon.svg" width="80" height="80" alt="Mast">
 
 # Mast
 
