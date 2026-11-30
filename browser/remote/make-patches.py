@@ -933,6 +933,20 @@ edit(R, "chrome/browser/ui/views/frame/contents_web_view.cc", lambda t: once(onc
     '      web_modal::WebContentsModalDialogManager::FromWebContents(web_contents))\n'
     '      .Then(&web_modal::WebContentsModalDialogManager::UpdateDialogHost);\n'
     '  if (GetWidget()) {\n    UpdateBackgroundColor();  // Mast: a new tab page shows the picture\n  }\n}\n'))
+# Leaving a new tab page in the same tab: the page area goes opaque again. Otherwise the
+# transparent background stayed (the next page's view copies it), so a page that paints
+# no background of its own (Hacker News' login) showed black, black text and all, instead
+# of white. Back to a new tab page, it goes transparent again for the picture.
+edit(R, "chrome/browser/ui/views/frame/contents_web_view.h", lambda t: once(t,
+    '  void SetWebContents(content::WebContents* web_contents) override;\n',
+    '  void SetWebContents(content::WebContents* web_contents) override;\n'
+    '  void PrimaryPageChanged(content::Page& page) override;  // Mast\n'))
+edit(R, "chrome/browser/ui/views/frame/contents_web_view.cc", lambda t: once(t,
+    'void ContentsWebView::RenderViewReady() {\n',
+    'void ContentsWebView::PrimaryPageChanged(content::Page& page) {\n'
+    '  views::WebView::PrimaryPageChanged(page);\n'
+    '  if (GetWidget()) {\n    UpdateBackgroundColor();  // Mast: on or off a new tab page\n  }\n}\n\n'
+    'void ContentsWebView::RenderViewReady() {\n'))
 edit(R, "chrome/browser/ui/views/frame/contents_container_view.cc", lambda t: once(once(t,
     '#include "chrome/browser/ui/views/frame/contents_web_view.h"\n',
     '#include "chrome/browser/ui/views/frame/contents_web_view.h"\n#include "mast/browser/ui/mast_wallpaper.h"\n'),

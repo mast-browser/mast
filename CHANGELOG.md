@@ -6,6 +6,8 @@ release's version (docs/RELEASING.md).
 
 ## Unreleased
 
+- A site opened from the new tab page that sets no background of its own (Hacker News' login, plain text pages) shows white again, as in other browsers. It was black, with its black text unreadable.
+
 ## 0.1.1 (Chromium 158.0.8127.88)
 
 - Built on Chromium 158 (158.0.8127.88).
