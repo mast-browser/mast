@@ -6,12 +6,12 @@ and re-run. `./mast check-rebase <version>` checks all of this against another r
 
 | | |
 |---|---|
-| Edits to upstream files | 115 (in 103 files) |
+| Edits to upstream files | 116 (in 104 files) |
 | `mast-hooks.patch` | 42 edits |
 | `mast-theme.patch` | 19 edits |
 | `mast-onerow.patch` | 26 edits |
 | `mast-branding.patch` | 5 edits |
-| `mast-privacy.patch` | 22 edits |
+| `mast-privacy.patch` | 23 edits |
 | `mast-webstore.patch` | 1 edits |
 | Chromium headers included by `src/mast` | 198 |
 | Upstream methods overridden | 53 |
@@ -159,6 +159,7 @@ patch run fails. "Why" is the comment above the edit.
 | `chrome/browser/glic/public/glic_enabling.cc` | [1138](../remote/make-patches.py#L1138) | privacy |  |
 | `components/translate/core/browser/translate_language_list.cc` | [1138](../remote/make-patches.py#L1138) | privacy |  |
 | `chrome/browser/domain_reliability/service_factory.cc` | [1138](../remote/make-patches.py#L1138) | privacy |  |
+| `components/safe_browsing/core/common/features.cc` | [1138](../remote/make-patches.py#L1138) | privacy |  |
 | `chrome/app/chrome_main_delegate.cc` | [1138](../remote/make-patches.py#L1138) | privacy |  |
 | `chrome/browser/prefs/browser_prefs.cc` | [1138](../remote/make-patches.py#L1138) | privacy |  |
 

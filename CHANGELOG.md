@@ -6,6 +6,7 @@ release's version (docs/RELEASING.md).
 
 ## Unreleased
 
+- Downloading a program or script from a site you haven't visited before no longer shows "Unverified download blocked". That warning only meant Safe Browsing is off, which it still is in Mast for now.
 - A site opened from the new tab page that sets no background of its own (Hacker News' login, plain text pages) shows white again, as in other browsers. It was black, with its black text unreadable.
 
 ## 0.1.1 (Chromium 158.0.8127.88)

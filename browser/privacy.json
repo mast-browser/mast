@@ -86,7 +86,12 @@
      "old": "const bool kDefaultEnabled = true;\n",
      "new": "const bool kDefaultEnabled = false;\n",
      "why": "Domain Reliability: reports failed requests to Google sites back to Google.",
-     "brave": "The --disable-domain-reliability switch (app/brave_main_delegate.cc)"}
+     "brave": "The --disable-domain-reliability switch (app/brave_main_delegate.cc)"},
+    {"file": "components/safe_browsing/core/common/features.cc",
+     "old": "BASE_FEATURE(kSafeBrowsingNoProtectionSuppressWarnings,\n             base::FEATURE_DISABLED_BY_DEFAULT);\n",
+     "new": "BASE_FEATURE(kSafeBrowsingNoProtectionSuppressWarnings,\n             base::FEATURE_ENABLED_BY_DEFAULT);\n",
+     "why": "With Safe Browsing off (safebrowsing.enabled below), Chromium marks risky file types from sites not visited before as 'Unverified download blocked'. This Chromium feature skips those file-type warnings when Safe Browsing is off. Drop it once Mast offers Safe Browsing.",
+     "brave": "Not needed: Safe Browsing is on"}
   ],
 
   "switches": [

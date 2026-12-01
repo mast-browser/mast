@@ -225,6 +225,18 @@ diff -ruN a/components/privacy_sandbox/privacy_sandbox_features.cc b/components/
  
  BASE_FEATURE(kDefaultAllowPrivacySandboxAttestations,
               base::FEATURE_DISABLED_BY_DEFAULT);
+diff -ruN a/components/safe_browsing/core/common/features.cc b/components/safe_browsing/core/common/features.cc
+--- a/components/safe_browsing/core/common/features.cc
++++ b/components/safe_browsing/core/common/features.cc
+@@ -518,7 +518,7 @@
+ BASE_FEATURE(kSafeBrowsingDeleteUnusedStores, base::FEATURE_ENABLED_BY_DEFAULT);
+ 
+ BASE_FEATURE(kSafeBrowsingNoProtectionSuppressWarnings,
+-             base::FEATURE_DISABLED_BY_DEFAULT);
++             base::FEATURE_ENABLED_BY_DEFAULT);  // Mast: privacy.json
+ 
+ BASE_FEATURE(kSafeBrowsingNoProtectionTemporary,
+              base::FEATURE_DISABLED_BY_DEFAULT);
 diff -ruN a/components/translate/core/browser/translate_language_list.cc b/components/translate/core/browser/translate_language_list.cc
 --- a/components/translate/core/browser/translate_language_list.cc
 +++ b/components/translate/core/browser/translate_language_list.cc
