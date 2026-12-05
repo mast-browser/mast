@@ -714,6 +714,41 @@ edit(R, "chrome/browser/ui/views/omnibox/omnibox_popup_presenter_base.cc", lambd
     '                              widget_->parent()->GetWindowBoundsInScreen());\n    }\n'))
 edit(R, "chrome/browser/ui/views/omnibox/BUILD.gn", lambda t: add_dep(t, 'source_set("impl") {', "//mast/common"))
 
+# Google's "Continue as ..." sign-in box (FedCM) stops left of the address bar. Chromium
+# puts it at the top right of the page, which in one row is under the address bar, where
+# boxes from the bar open too: a site's permission prompt landed on top of it and lost
+# every click (Esc still worked). Only when it fits; a too-narrow window keeps upstream's place.
+edit(R, "chrome/browser/ui/views/webid/account_selection_bubble_view.cc", lambda t: once(once(t,
+    '#include "chrome/browser/ui/views/webid/account_selection_bubble_view.h"\n',
+    '#include "chrome/browser/ui/views/webid/account_selection_bubble_view.h"\n\n'
+    '#include "chrome/browser/ui/browser_element_identifiers.h"\n'
+    '#include "mast/common/mast_features.h"\n'
+    '#include "ui/views/interaction/element_tracker_views.h"\n'),
+    '    proposed_bubble_bounds.set_origin(\n'
+    '        owner_->web_contents()->GetViewBounds().top_right());\n  }\n',
+    '    proposed_bubble_bounds.set_origin(\n'
+    '        owner_->web_contents()->GetViewBounds().top_right());\n'
+    '    // Mast: left of the one row\'s address bar, clear of the boxes it opens.\n'
+    '    views::Widget* mast_window = mast::IsOneRowWindow()\n'
+    '        ? views::Widget::GetTopLevelWidgetForNativeView(\n'
+    '              owner_->web_contents()->GetNativeView())\n'
+    '        : nullptr;\n'
+    '    views::View* mast_bar =\n'
+    '        mast_window\n'
+    '            ? views::ElementTrackerViews::GetInstance()->GetFirstMatchingView(\n'
+    '                  kLocationBarElementId,\n'
+    '                  views::ElementTrackerViews::GetContextForWidget(mast_window),\n'
+    '                  /*require_visible=*/true)\n'
+    '            : nullptr;\n'
+    '    if (mast_bar) {\n'
+    '      const int right = mast_bar->GetBoundsInScreen().x() - 24;\n'
+    '      if (right < web_contents_bounds.right() &&\n'
+    '          right - web_contents_bounds.x() >= proposed_bubble_bounds.width()) {\n'
+    '        web_contents_bounds.set_width(right - web_contents_bounds.x());\n'
+    '      }\n'
+    '    }\n  }\n'))
+edit(R, "chrome/browser/ui/views/webid/BUILD.gn", lambda t: add_dep(t, 'source_set("webid") {', "//mast/common"))
+
 # The toolbar's one-row arrangement, once the window and its toolbar exist (the
 # embedder hook Chromium leaves for forks).
 edit(R, "chrome/browser/ui/browser_window/internal/embedder_browser_window_features.cc", lambda t: once(once(t,
