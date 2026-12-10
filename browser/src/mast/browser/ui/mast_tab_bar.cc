@@ -60,6 +60,12 @@ bool IsNewTabPage(content::WebContents* contents) {
          (url.host() == "newtab" || url.host() == "new-tab-page");
 }
 
+// A page the row can match: a website, or a file opened from disk (a local
+// HTML file, a folder listing). Not the browser's own pages.
+bool IsPage(const GURL& url) {
+  return url.SchemeIsHTTPOrHTTPS() || url.SchemeIsFile();
+}
+
 std::map<BrowserWindowInterface*, std::unique_ptr<MastTabBar>>& TabBars() {
   static base::NoDestructor<
       std::map<BrowserWindowInterface*, std::unique_ptr<MastTabBar>>>
@@ -174,7 +180,7 @@ std::optional<uint32_t> MastTabBar::Decide() {
   content::NavigationEntry* entry =
       contents->GetController().GetLastCommittedEntry();
   const bool website =
-      contents->GetLastCommittedURL().SchemeIsHTTPOrHTTPS() && entry &&
+      IsPage(contents->GetLastCommittedURL()) && entry &&
       entry->GetPageType() != content::PAGE_TYPE_ERROR;
   if (!website || mode == "picture") {
     return std::nullopt;  // the picture, or the palette without one
@@ -320,7 +326,7 @@ void MastTabBar::ScheduleSample(base::TimeDelta delay) {
 void MastTabBar::Sample() {
   content::WebContents* contents = web_contents();
   if (!contents || !MatchingSites() ||
-      !contents->GetLastCommittedURL().SchemeIsHTTPOrHTTPS() ||
+      !IsPage(contents->GetLastCommittedURL()) ||
       !contents->CompletedFirstVisuallyNonEmptyPaint()) {
     return;  // nothing of the page on screen yet
   }
